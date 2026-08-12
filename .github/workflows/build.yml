@@ -1,0 +1,18 @@
+```yaml
+name: Build Pycha1n
+on: [push]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Build binary
+        run: |
+          clang -o pycha1n main.m \
+            -framework Foundation -framework UIKit -framework IOSurface
+      - name: Upload artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: pycha1n
+          path: pycha1n
+```
